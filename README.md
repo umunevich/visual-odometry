@@ -97,7 +97,8 @@ Coursework/
 ├── docker-compose.yml
 ├── scripts/
 │   ├── make_video.py      # Convert image folders to MP4 for testing
-│   └── run_vo_eval.py     # Batch VO run + EuRoC GT evaluation (TUM, ATE, scale)
+│   ├── run_vo_eval.py     # Batch VO run + EuRoC GT evaluation (TUM, ATE, scale)
+│   └── run_vio_eval.py    # VO vs VIO (IMU) comparison on EuRoC → output/vio_results.md
 ├── vo-uav/                # FastAPI backend (VO + calibration)
 └── vo-frontend/           # Angular SPA
 ```
@@ -114,6 +115,13 @@ python scripts/make_video.py -i path/to/frames/ -o output.mp4
 EUROC_DATASETS_PATH=./Datasets python3 scripts/run_vo_eval.py \
   --video Datasets/vicon_room1/V1_01_easy.mp4 \
   --sequence V1_01_easy
+
+# VO without IMU vs VIO on EuRoC (ASL folders under Datasets/)
+pip install -r scripts/requirements-eval.txt
+python3 scripts/run_vio_eval.py
+
+# Backend unit tests
+cd vo-uav && python3 -m pytest -q && cd ..
 
 # Frontend lint / tests
 cd vo-frontend && npm run lint && npm test

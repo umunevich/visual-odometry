@@ -181,9 +181,43 @@ This is a **VO** system, not full **SLAM**. It does **not** include:
 
 - Loop closure or global map optimization  
 - Local bundle adjustment (g2o / Ceres)  
-- IMU fusion  
+- IMU fusion in the live pipeline (an offline EuRoC VIO exists — see [VIO](#visual-inertial-odometry-vio-offline-on-euroc))  
 
 Expect **scale drift** and gradual error accumulation over long paths. Accuracy improves significantly with a **correct camera calibration profile** for the actual device and resolution.
+
+---
+
+## Visual-Inertial Odometry (VIO, offline on EuRoC)
+
+Code: `vo-uav/src/vio/`, evaluation: `scripts/run_vio_eval.py`, results: `output/vio_results.md`.
+
+The live WebSocket VO above is unchanged. For EuRoC (ASL folder format) there is a separate
+offline pipeline that fuses the IMU:
+
+| Module | Role |
+|--------|------|
+| `euroc.py` | ASL loader: `cam0`, `imu0`, ground truth; int64 ns timestamps; intrinsics, radial-tangential distortion, camera→body `T_BS`, IMU noise densities from `sensor.yaml` |
+| `frontend.py` | `MonoVO`: Shi–Tomasi + LK (forward–backward) tracking as before, but two-view initialisation, landmark triangulation and per-frame PnP, so the trajectory has one (slowly drifting) scale per VO *session* |
+| `preintegration.py` | On-manifold IMU preintegration (Forster et al.) with bias Jacobians and covariance |
+| `initializer.py` | VINS-Mono style alignment: gyro bias → velocities, gravity, metric scale (linear) → gravity refinement |
+| `eskf.py` | Error-state EKF: p, v, R, b_a, b_g, λ = log(scale) + a stochastic clone of the previous pose. IMU = prediction; VO relative pose (clone → now) = update |
+| `pipeline.py` | Runs VO-only and VIO on a sequence with identical frontend |
+
+Why relative VO measurements: the VO pose drifts and is re-initialised after tracking loss with a
+different scale. A relative pose between two recent frames only needs the current scale λ; a new
+VO session just re-acquires λ from IMU-predicted motion.
+
+Ground truth is used **only for metrics** (and, clearly marked, for the dashed reference line on the
+scale plots). Hyper-parameters were chosen on `V1_01_easy`; all other sequences are untouched by tuning.
+
+```bash
+pip install -r vo-uav/requirements.txt -r scripts/requirements-eval.txt
+python scripts/run_vio_eval.py            # MH_01..03, V1_01..02 → output/vio_results.{md,csv}, output/plots/
+cd vo-uav && python -m pytest -q          # unit tests (IMU preintegration, loader, initializer, ESKF)
+```
+
+Expected dataset layout (as in the ETH archive): `Datasets/machine_hall/MH_01_easy/mav0/...`,
+`Datasets/vicon_room1/V1_01_easy/mav0/...` (only `cam0`, `imu0`, `state_groundtruth_estimate0` are needed).
 
 ---
 
@@ -289,7 +323,7 @@ The EuRoC MAV Dataset records flights of a micro aerial vehicle (MAV) equipped w
 | Component | Description |
 |-----------|-------------|
 | **Stereo cameras** | Two global-shutter cameras (`cam0`, `cam1`), grayscale, typically **752×480** at **20 Hz** |
-| **IMU** | Inertial measurements (not used by this monocular VO pipeline) |
+| **IMU** | ADIS16448, 200 Hz — used by the offline VIO pipeline (`vo-uav/src/vio/`) |
 | **Ground truth** | High-accuracy 6-DoF poses from motion capture (Vicon room) or laser tracker (machine hall) |
 
 Sequences are split into two environments:
