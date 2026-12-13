@@ -219,6 +219,14 @@ cd vo-uav && python -m pytest -q          # unit tests (IMU preintegration, load
 Expected dataset layout (as in the ETH archive): `Datasets/machine_hall/MH_01_easy/mav0/...`,
 `Datasets/vicon_room1/V1_01_easy/mav0/...` (only `cam0`, `imu0`, `state_groundtruth_estimate0` are needed).
 
+### Learned gyro correction (stage 2, experimental)
+
+`vo-uav/src/vio/gyro_nn.py` — a small causal 1-D CNN that corrects raw gyro readings, trained on
+orientation increments (Brossard et al., 2020) with a leave-one-sequence-out split
+(`scripts/run_gyro_nn_eval.py`). On EuRoC it removes the gyro bias but does **not** consistently beat
+a constant bias taken from the training sequences, and it does not consistently improve the VIO —
+see `output/gyro_nn/GYRO_NN_REPORT.md`.
+
 ---
 
 ## Camera Calibration
