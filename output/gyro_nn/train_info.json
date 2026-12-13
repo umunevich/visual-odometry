@@ -1332,7 +1332,7 @@
       ]
     }
   },
-  "repo_commit": "20923d3",
-  "vo_uav_commit": "d4cf76a",
+  "repo_commit": "d46edb9",
+  "vo_uav_commit": "deb5f85",
   "torch": "2.15.0"
 }

@@ -1,6 +1,6 @@
 # VO без IMU vs VIO на EuRoC MAV
 
-Згенеровано `scripts/run_vio_eval.py` 2026-12-13 12:34 UTC (vo-uav `1d0bbba`, repo `96363ce`).
+Згенеровано `scripts/run_vio_eval.py` 2026-12-13 12:34 UTC (vo-uav `328d2d9`, repo `c79e7b2`).
 
 Траєкторії камери cam0 (еталон = поза тіла з `state_groundtruth_estimate0` × `T_BS` камери). Еталон використано **лише для метрик**; ні ініціалізація, ні фільтр його не бачать.
 

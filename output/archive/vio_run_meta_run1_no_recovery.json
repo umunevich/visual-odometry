@@ -1,7 +1,7 @@
 {
   "date_utc": "2026-12-13 12:21 UTC",
-  "repo_commit": "1ad157a-dirty",
-  "vo_uav_commit": "1b83f4b",
+  "repo_commit": "e60ad81-dirty",
+  "vo_uav_commit": "23c35c3",
   "machine": "arm64 / Darwin 27.2.0 / Python 3.14.6",
   "frontend_config": {
     "max_corners": 400,
