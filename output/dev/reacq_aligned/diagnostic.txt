@@ -1,0 +1,122 @@
+# scripts/diag_reacq_velocity.py <seq> <noise_seed>
+  t=  12.0s |speed_err|= 5.98 m/s  sigma_v=2.029  |v_gt|=1.47
+  t=  18.6s |speed_err|= 3.88 m/s  sigma_v=0.817  |v_gt|=0.85
+  t=  30.5s |speed_err|= 4.42 m/s  sigma_v=0.864  |v_gt|=1.39
+  t=  42.7s |speed_err|= 0.18 m/s  sigma_v=0.301  |v_gt|=0.62
+  t=  47.0s |speed_err|= 1.71 m/s  sigma_v=0.375  |v_gt|=0.93
+  t=  50.1s |speed_err|= 5.10 m/s  sigma_v=0.678  |v_gt|=0.80
+  t=  75.2s |speed_err|= 0.09 m/s  sigma_v=0.104  |v_gt|=0.45
+V1_02_medium seed=3: reacq=7  median |speed_err|/sigma_v = 4.6; share |speed_err|>0.3 m/s: 0.71
+
+  t=  32.3s |speed_err|= 0.14 m/s  sigma_v=1.193  |v_gt|=0.77
+  t=  39.0s |speed_err|= 0.11 m/s  sigma_v=0.089  |v_gt|=1.06
+  t=  40.5s |speed_err|= 0.01 m/s  sigma_v=0.216  |v_gt|=1.24
+  t=  41.8s |speed_err|= 0.01 m/s  sigma_v=0.158  |v_gt|=1.03
+  t=  48.7s |speed_err|= 0.13 m/s  sigma_v=0.120  |v_gt|=1.92
+  t=  51.0s |speed_err|= 0.15 m/s  sigma_v=0.157  |v_gt|=0.81
+  t=  55.9s |speed_err|= 0.17 m/s  sigma_v=0.129  |v_gt|=1.87
+  t=  57.6s |speed_err|= 0.03 m/s  sigma_v=0.114  |v_gt|=1.13
+  t=  59.2s |speed_err|= 0.00 m/s  sigma_v=0.079  |v_gt|=0.81
+  t=  61.8s |speed_err|= 0.11 m/s  sigma_v=0.163  |v_gt|=0.98
+  t=  63.5s |speed_err|= 0.01 m/s  sigma_v=0.143  |v_gt|=1.10
+  t=  65.0s |speed_err|= 0.07 m/s  sigma_v=0.171  |v_gt|=0.54
+  t=  67.4s |speed_err|= 0.20 m/s  sigma_v=0.197  |v_gt|=1.27
+  t=  69.2s |speed_err|= 0.30 m/s  sigma_v=0.272  |v_gt|=0.75
+  t=  70.3s |speed_err|= 0.00 m/s  sigma_v=0.177  |v_gt|=1.28
+  t=  72.4s |speed_err|= 0.14 m/s  sigma_v=0.211  |v_gt|=1.21
+  t=  73.3s |speed_err|= 0.11 m/s  sigma_v=0.158  |v_gt|=1.11
+  t=  76.0s |speed_err|= 0.25 m/s  sigma_v=0.143  |v_gt|=1.48
+  t=  77.0s |speed_err|= 0.02 m/s  sigma_v=0.094  |v_gt|=0.97
+  t=  83.3s |speed_err|= 0.24 m/s  sigma_v=0.296  |v_gt|=1.11
+  t=  84.0s |speed_err|= 0.18 m/s  sigma_v=0.147  |v_gt|=0.86
+  t=  84.8s |speed_err|= 0.19 m/s  sigma_v=0.142  |v_gt|=1.27
+  t=  85.3s |speed_err|= 0.17 m/s  sigma_v=0.125  |v_gt|=0.86
+  t=  92.8s |speed_err|= 0.01 m/s  sigma_v=0.132  |v_gt|=0.83
+  t=  93.8s |speed_err|= 0.18 m/s  sigma_v=0.172  |v_gt|=1.26
+  t=  95.1s |speed_err|= 0.13 m/s  sigma_v=0.155  |v_gt|=0.83
+  t=  96.8s |speed_err|= 0.04 m/s  sigma_v=0.229  |v_gt|=1.28
+  t= 100.7s |speed_err|= 0.29 m/s  sigma_v=0.319  |v_gt|=0.38
+V1_03_difficult seed=0: reacq=28  median |speed_err|/sigma_v = 0.8; share |speed_err|>0.3 m/s: 0.00
+
+  t=  12.1s |speed_err|= 0.32 m/s  sigma_v=0.308  |v_gt|=0.74
+  t=  20.3s |speed_err|= 0.66 m/s  sigma_v=0.205  |v_gt|=1.15
+  t=  21.0s |speed_err|= 0.46 m/s  sigma_v=0.278  |v_gt|=1.17
+  t=  25.2s |speed_err|= 1.24 m/s  sigma_v=0.642  |v_gt|=0.52
+  t=  26.4s |speed_err|= 0.40 m/s  sigma_v=0.685  |v_gt|=0.97
+  t=  29.1s |speed_err|= 0.34 m/s  sigma_v=0.524  |v_gt|=0.62
+  t=  32.0s |speed_err|= 1.06 m/s  sigma_v=0.591  |v_gt|=0.44
+  t=  35.0s |speed_err|= 1.97 m/s  sigma_v=0.948  |v_gt|=0.97
+  t=  35.7s |speed_err|= 1.69 m/s  sigma_v=0.421  |v_gt|=0.81
+  t=  38.4s |speed_err|= 1.39 m/s  sigma_v=0.441  |v_gt|=0.44
+  t=  46.8s |speed_err|= 0.04 m/s  sigma_v=1.129  |v_gt|=1.11
+  t=  51.5s |speed_err|= 0.14 m/s  sigma_v=0.130  |v_gt|=0.68
+  t=  55.6s |speed_err|= 0.22 m/s  sigma_v=0.077  |v_gt|=0.80
+  t=  56.3s |speed_err|= 0.18 m/s  sigma_v=0.102  |v_gt|=1.03
+  t=  62.4s |speed_err|= 0.08 m/s  sigma_v=0.188  |v_gt|=0.84
+  t=  65.6s |speed_err|= 0.14 m/s  sigma_v=0.131  |v_gt|=0.60
+  t=  67.9s |speed_err|= 0.12 m/s  sigma_v=0.149  |v_gt|=0.64
+  t=  69.4s |speed_err|= 0.21 m/s  sigma_v=0.146  |v_gt|=0.80
+  t=  70.5s |speed_err|= 0.26 m/s  sigma_v=0.185  |v_gt|=1.19
+  t=  72.5s |speed_err|= 0.05 m/s  sigma_v=0.257  |v_gt|=1.02
+  t=  80.1s |speed_err|= 0.79 m/s  sigma_v=0.666  |v_gt|=0.92
+  t=  82.3s |speed_err|= 0.63 m/s  sigma_v=0.482  |v_gt|=0.86
+  t=  82.8s |speed_err|= 0.63 m/s  sigma_v=0.330  |v_gt|=0.74
+  t=  86.8s |speed_err|= 0.11 m/s  sigma_v=0.230  |v_gt|=0.38
+  t=  88.4s |speed_err|= 0.09 m/s  sigma_v=0.111  |v_gt|=0.74
+  t=  93.4s |speed_err|= 0.16 m/s  sigma_v=0.229  |v_gt|=0.45
+  t=  97.6s |speed_err|= 0.05 m/s  sigma_v=0.143  |v_gt|=1.69
+  t=  99.1s |speed_err|= 0.03 m/s  sigma_v=0.154  |v_gt|=1.11
+  t= 102.2s |speed_err|= 0.01 m/s  sigma_v=0.118  |v_gt|=1.34
+  t= 112.9s |speed_err|= 0.78 m/s  sigma_v=0.381  |v_gt|=0.16
+V2_03_difficult seed=0: reacq=30  median |speed_err|/sigma_v = 1.1; share |speed_err|>0.3 m/s: 0.47
+
+  t=  12.3s |speed_err|= 0.50 m/s  sigma_v=0.283  |v_gt|=0.96
+  t=  20.2s |speed_err|= 1.14 m/s  sigma_v=0.208  |v_gt|=1.19
+  t=  21.1s |speed_err|= 1.33 m/s  sigma_v=0.296  |v_gt|=1.09
+  t=  24.2s |speed_err|= 3.27 m/s  sigma_v=0.632  |v_gt|=0.92
+  t=  25.2s |speed_err|= 3.33 m/s  sigma_v=0.673  |v_gt|=0.52
+  t=  27.0s |speed_err|= 3.52 m/s  sigma_v=0.743  |v_gt|=0.46
+  t=  28.0s |speed_err|= 3.86 m/s  sigma_v=0.828  |v_gt|=0.50
+  t=  29.1s |speed_err|= 3.72 m/s  sigma_v=0.938  |v_gt|=0.63
+  t=  33.3s |speed_err|= 6.85 m/s  sigma_v=1.693  |v_gt|=1.05
+  t=  34.9s |speed_err|= 9.88 m/s  sigma_v=2.008  |v_gt|=1.01
+  t=  35.6s |speed_err|= 9.66 m/s  sigma_v=1.358  |v_gt|=0.80
+  t=  38.6s |speed_err|=13.88 m/s  sigma_v=1.589  |v_gt|=0.50
+  t=  46.7s |speed_err|=20.61 m/s  sigma_v=2.862  |v_gt|=1.15
+  t=  51.3s |speed_err|= 0.59 m/s  sigma_v=0.233  |v_gt|=0.69
+  t=  55.4s |speed_err|= 0.14 m/s  sigma_v=0.100  |v_gt|=0.71
+  t=  56.3s |speed_err|= 0.24 m/s  sigma_v=0.168  |v_gt|=1.03
+  t=  60.6s |speed_err|= 0.40 m/s  sigma_v=0.155  |v_gt|=1.62
+  t=  62.3s |speed_err|= 0.01 m/s  sigma_v=0.255  |v_gt|=0.80
+  t=  65.5s |speed_err|= 0.22 m/s  sigma_v=0.124  |v_gt|=0.64
+  t=  70.5s |speed_err|= 0.24 m/s  sigma_v=0.169  |v_gt|=1.19
+  t=  72.5s |speed_err|= 0.26 m/s  sigma_v=0.239  |v_gt|=1.02
+  t=  78.5s |speed_err|= 0.82 m/s  sigma_v=0.622  |v_gt|=0.72
+  t=  82.2s |speed_err|= 0.19 m/s  sigma_v=0.293  |v_gt|=0.83
+  t=  82.9s |speed_err|= 0.14 m/s  sigma_v=0.200  |v_gt|=0.75
+  t=  86.7s |speed_err|= 0.10 m/s  sigma_v=0.140  |v_gt|=0.41
+  t=  94.9s |speed_err|= 0.04 m/s  sigma_v=0.345  |v_gt|=0.43
+  t=  98.7s |speed_err|= 0.00 m/s  sigma_v=0.203  |v_gt|=0.80
+  t= 102.2s |speed_err|= 0.01 m/s  sigma_v=0.120  |v_gt|=1.34
+  t= 113.2s |speed_err|= 0.19 m/s  sigma_v=0.377  |v_gt|=0.18
+V2_03_difficult seed=2: reacq=29  median |speed_err|/sigma_v = 1.8; share |speed_err|>0.3 m/s: 0.55
+
+# scripts/diag_session_alignment.py <seq>
+V1_02_medium W=1s n=  8 |log err| median 0.62 p90 1.42  bias -0.50  median err/sigma 2.3
+V1_02_medium W=2s n=  9 |log err| median 0.41 p90 2.07  bias -0.18  median err/sigma 2.6
+V1_02_medium W=3s n=  8 |log err| median 0.39 p90 1.14  bias -0.07  median err/sigma 2.6
+MH_04_difficult W=1s n=  2 |log err| median 0.45 p90 0.49  bias -0.05  median err/sigma 1.0
+MH_04_difficult W=2s n=  1 |log err| median 0.64 p90 0.64  bias +0.64  median err/sigma 3.7
+MH_04_difficult W=3s n=  1 |log err| median 0.79 p90 0.79  bias +0.79  median err/sigma 5.5
+V1_03_difficult W=1s n=  6 |log err| median 0.31 p90 0.67  bias -0.31  median err/sigma 2.0
+V1_03_difficult W=2s n=  6 |log err| median 0.27 p90 0.72  bias +0.23  median err/sigma 3.7
+V1_03_difficult W=3s n=  6 |log err| median 0.24 p90 0.46  bias +0.06  median err/sigma 1.7
+V1_01_easy W=1s n=  2 |log err| median 0.24 p90 0.30  bias -0.24  median err/sigma 1.9
+V1_01_easy W=2s n=  3 |log err| median 0.34 p90 0.58  bias -0.16  median err/sigma 1.8
+V1_01_easy W=3s n=  3 |log err| median 0.33 p90 0.78  bias -0.31  median err/sigma 2.7
+MH_03_medium W=1s n=  1 |log err| median 0.01 p90 0.01  bias +0.01  median err/sigma 0.0
+MH_03_medium W=2s n=  1 |log err| median 0.09 p90 0.09  bias -0.09  median err/sigma 0.4
+MH_03_medium W=3s n=  1 |log err| median 0.11 p90 0.11  bias -0.11  median err/sigma 0.5
+V2_03_difficult W=1s n=  3 |log err| median 0.35 p90 0.81  bias -0.33  median err/sigma 0.9
+V2_03_difficult W=2s n=  3 |log err| median 0.40 p90 0.53  bias +0.28  median err/sigma 1.5
+V2_03_difficult W=3s n=  4 |log err| median 0.74 p90 1.01  bias -0.05  median err/sigma 2.2
