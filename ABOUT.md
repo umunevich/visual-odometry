@@ -181,9 +181,51 @@ This is a **VO** system, not full **SLAM**. It does **not** include:
 
 - Loop closure or global map optimization  
 - Local bundle adjustment (g2o / Ceres)  
-- IMU fusion  
+- IMU fusion in the live pipeline (an offline EuRoC VIO exists — see [VIO](#visual-inertial-odometry-vio-offline-on-euroc))  
 
 Expect **scale drift** and gradual error accumulation over long paths. Accuracy improves significantly with a **correct camera calibration profile** for the actual device and resolution.
+
+---
+
+## Visual-Inertial Odometry (VIO, offline on EuRoC)
+
+Code: `vo-uav/src/vio/`, evaluation: `scripts/run_vio_eval.py`, results: `output/vio_results.md`.
+
+The live WebSocket VO above is unchanged. For EuRoC (ASL folder format) there is a separate
+offline pipeline that fuses the IMU:
+
+| Module | Role |
+|--------|------|
+| `euroc.py` | ASL loader: `cam0`, `imu0`, ground truth; int64 ns timestamps; intrinsics, radial-tangential distortion, camera→body `T_BS`, IMU noise densities from `sensor.yaml` |
+| `frontend.py` | `MonoVO`: Shi–Tomasi + LK (forward–backward) tracking as before, but two-view initialisation, landmark triangulation and per-frame PnP, so the trajectory has one (slowly drifting) scale per VO *session* |
+| `preintegration.py` | On-manifold IMU preintegration (Forster et al.) with bias Jacobians and covariance |
+| `initializer.py` | VINS-Mono style alignment: gyro bias → velocities, gravity, metric scale (linear) → gravity refinement |
+| `eskf.py` | Error-state EKF: p, v, R, b_a, b_g, λ = log(scale) + a stochastic clone of the previous pose. IMU = prediction; VO relative pose (clone → now) = update |
+| `pipeline.py` | Runs VO-only and VIO on a sequence with identical frontend |
+
+Why relative VO measurements: the VO pose drifts and is re-initialised after tracking loss with a
+different scale. A relative pose between two recent frames only needs the current scale λ; a new
+VO session just re-acquires λ from IMU-predicted motion.
+
+Ground truth is used **only for metrics** (and, clearly marked, for the dashed reference line on the
+scale plots). Hyper-parameters were chosen on `V1_01_easy`; all other sequences are untouched by tuning.
+
+```bash
+pip install -r vo-uav/requirements.txt -r scripts/requirements-eval.txt
+python scripts/run_vio_eval.py            # MH_01..03, V1_01..02 → output/vio_results.{md,csv}, output/plots/
+cd vo-uav && python -m pytest -q          # unit tests (IMU preintegration, loader, initializer, ESKF)
+```
+
+Expected dataset layout (as in the ETH archive): `Datasets/machine_hall/MH_01_easy/mav0/...`,
+`Datasets/vicon_room1/V1_01_easy/mav0/...` (only `cam0`, `imu0`, `state_groundtruth_estimate0` are needed).
+
+### Learned gyro correction (stage 2, experimental)
+
+`vo-uav/src/vio/gyro_nn.py` — a small causal 1-D CNN that corrects raw gyro readings, trained on
+orientation increments (Brossard et al., 2020) with a leave-one-sequence-out split
+(`scripts/run_gyro_nn_eval.py`). On EuRoC it removes the gyro bias but does **not** consistently beat
+a constant bias taken from the training sequences, and it does not consistently improve the VIO —
+see `output/gyro_nn/GYRO_NN_REPORT.md`.
 
 ---
 
@@ -289,7 +331,7 @@ The EuRoC MAV Dataset records flights of a micro aerial vehicle (MAV) equipped w
 | Component | Description |
 |-----------|-------------|
 | **Stereo cameras** | Two global-shutter cameras (`cam0`, `cam1`), grayscale, typically **752×480** at **20 Hz** |
-| **IMU** | Inertial measurements (not used by this monocular VO pipeline) |
+| **IMU** | ADIS16448, 200 Hz — used by the offline VIO pipeline (`vo-uav/src/vio/`) |
 | **Ground truth** | High-accuracy 6-DoF poses from motion capture (Vicon room) or laser tracker (machine hall) |
 
 Sequences are split into two environments:
@@ -339,7 +381,7 @@ Each sequence includes timestamped images, IMU data, and ground-truth trajectory
    Docker mounts `./Datasets` at `/datasets` with `EUROC_DATASETS_PATH=/datasets`.
 
 4. **Validation reference**  
-   EuRoC ground-truth trajectories allow both **qualitative** comparison (loop shape, turns) and **quantitative** metrics (ATE after Sim(3) alignment). Example on `V1_01_easy`: global scale **s ≈ 0.063**, ATE RMSE **≈ 1.7 m**, **94.9%** of frames in `ok` tracking state.
+   EuRoC ground-truth trajectories allow both **qualitative** comparison (loop shape, turns) and **quantitative** metrics (ATE after Sim(3) alignment). Example on `V1_01_easy`: global scale **s ≈ 0.063**, ATE RMSE **≈ 1.7 m**, **94.9%** of frames in `ok` tracking state. (Measured before the pose-composition fix in `src/vo.py`; re-measured on the PNG frames: 1.69 m before vs 1.73 m after the fix. For VO vs VIO numbers see `output/VIO_REPORT.md`.)
 
 ### Citation
 

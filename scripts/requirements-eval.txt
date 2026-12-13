@@ -1,0 +1,9 @@
+# Versions used to produce output/vio_results.* (pin for reproducibility).
+# Install on top of vo-uav/requirements.txt:
+#   pip install -r vo-uav/requirements.txt -r scripts/requirements-eval.txt
+evo==1.38.3
+matplotlib==3.10.9
+numpy==2.4.6
+opencv-python-headless==4.13.0.92
+PyYAML==6.0.3
+pytest==9.2.0

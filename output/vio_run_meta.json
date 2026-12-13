@@ -1,0 +1,170 @@
+{
+  "date_utc": "2026-12-13 12:34 UTC",
+  "repo_commit": "c79e7b2",
+  "vo_uav_commit": "328d2d9",
+  "machine": "arm64 / Darwin 27.2.0 / Python 3.14.6",
+  "frontend_config": {
+    "max_corners": 400,
+    "quality_level": 0.01,
+    "min_distance": 15,
+    "block_size": 7,
+    "lk_win": 21,
+    "lk_levels": 4,
+    "fb_threshold_px": 2.0,
+    "ransac_px": 1.0,
+    "init_min_parallax_px": 25.0,
+    "init_min_inliers": 60,
+    "init_min_angle_deg": 1.0,
+    "pnp_min_inliers": 15,
+    "pnp_reproj_px": 2.0,
+    "kf_parallax_px": 20.0,
+    "kf_min_landmarks": 120,
+    "kf_max_frames": 15,
+    "tri_min_angle_deg": 1.0,
+    "tri_max_reproj_px": 2.0,
+    "max_lost": 3
+  },
+  "vio_config": {
+    "init_window": 16,
+    "init_stride": 5,
+    "init_min_acc_std": 0.25,
+    "update_stride": 3,
+    "clone_max_age_s": 1.0,
+    "reacq_min_motion_m": 0.15,
+    "reacq_max_time_s": 3.0,
+    "realign_enabled": true,
+    "realign_max_ratio": 1.5,
+    "realign_after_rejections": 5,
+    "eskf": {}
+  },
+  "sequences": [
+    "MH_01_easy",
+    "MH_02_easy",
+    "MH_03_medium",
+    "V1_01_easy",
+    "V1_02_medium"
+  ],
+  "max_frames": null,
+  "stats": {
+    "MH_01_easy": {
+      "frames": 3682,
+      "vo_ok_frames": 3678,
+      "vo_sessions": 1,
+      "vo_ms_per_frame": 4.366631126195058,
+      "ekf_ms_per_frame": 0.7888741826280418,
+      "vio_initialized": true,
+      "vio_init_time_s": 4.0,
+      "vio_updates": 1200,
+      "vio_rejected": 0,
+      "vio_session_switches": 0,
+      "vio_realignments": 0,
+      "vio_final_scale": 0.07668194160911249,
+      "vio_final_bg": [
+        -0.0025931666702130435,
+        0.021538940038262015,
+        0.07707980723317678
+      ],
+      "vio_final_ba": [
+        -0.047763011350495946,
+        0.13309557871813815,
+        0.06866406567141672
+      ]
+    },
+    "MH_02_easy": {
+      "frames": 3040,
+      "vo_ok_frames": 3027,
+      "vo_sessions": 2,
+      "vo_ms_per_frame": 4.1935807345955824,
+      "ekf_ms_per_frame": 0.7800215511356088,
+      "vio_initialized": true,
+      "vio_init_time_s": 4.250000128,
+      "vio_updates": 981,
+      "vio_rejected": 1,
+      "vio_session_switches": 0,
+      "vio_realignments": 0,
+      "vio_final_scale": 0.021068490730886125,
+      "vio_final_bg": [
+        -0.002129733960862079,
+        0.021311591622934004,
+        0.07666491781166473
+      ],
+      "vio_final_ba": [
+        0.000896513989904789,
+        0.1496075807943276,
+        0.09128435186593305
+      ]
+    },
+    "MH_03_medium": {
+      "frames": 2700,
+      "vo_ok_frames": 2638,
+      "vo_sessions": 1,
+      "vo_ms_per_frame": 4.701985629508272,
+      "ekf_ms_per_frame": 0.7944286682565386,
+      "vio_initialized": true,
+      "vio_init_time_s": 7.0,
+      "vio_updates": 830,
+      "vio_rejected": 23,
+      "vio_session_switches": 0,
+      "vio_realignments": 1,
+      "vio_final_scale": 0.03452577398926541,
+      "vio_final_bg": [
+        -0.0021486503131101864,
+        0.021413161244667075,
+        0.07665593519164542
+      ],
+      "vio_final_ba": [
+        -0.02674968004153675,
+        0.17093390792387314,
+        0.04999091462984593
+      ]
+    },
+    "V1_01_easy": {
+      "frames": 2912,
+      "vo_ok_frames": 2755,
+      "vo_sessions": 4,
+      "vo_ms_per_frame": 4.037389428708843,
+      "ekf_ms_per_frame": 0.8289101046662276,
+      "vio_initialized": true,
+      "vio_init_time_s": 9.250000128,
+      "vio_updates": 863,
+      "vio_rejected": 17,
+      "vio_session_switches": 3,
+      "vio_realignments": 1,
+      "vio_final_scale": 0.26947962312514423,
+      "vio_final_bg": [
+        0.0023048412938777266,
+        0.020702946800158026,
+        0.07460585480123698
+      ],
+      "vio_final_ba": [
+        0.003542626805217661,
+        0.143256025619095,
+        0.08452707873342086
+      ]
+    },
+    "V1_02_medium": {
+      "frames": 1710,
+      "vo_ok_frames": 1546,
+      "vo_sessions": 12,
+      "vo_ms_per_frame": 5.220898641688662,
+      "ekf_ms_per_frame": 1.1723306916084968,
+      "vio_initialized": true,
+      "vio_init_time_s": 10.0,
+      "vio_updates": 363,
+      "vio_rejected": 105,
+      "vio_session_switches": 10,
+      "vio_realignments": 4,
+      "vio_final_scale": 8.032876806211668,
+      "vio_final_bg": [
+        -0.0027273446900679095,
+        0.02075221781860658,
+        0.07605457507868432
+      ],
+      "vio_final_ba": [
+        -0.03484202068165872,
+        0.18862043056438002,
+        0.031913894889596145
+      ]
+    }
+  }
+}

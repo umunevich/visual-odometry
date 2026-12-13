@@ -1,0 +1,4 @@
+# Stage 2 (learned gyro correction), on top of requirements-eval.txt
+-r requirements-eval.txt
+torch==2.15.0
+scipy==1.18.1

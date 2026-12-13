@@ -97,7 +97,8 @@ Coursework/
 ├── docker-compose.yml
 ├── scripts/
 │   ├── make_video.py      # Convert image folders to MP4 for testing
-│   └── run_vo_eval.py     # Batch VO run + EuRoC GT evaluation (TUM, ATE, scale)
+│   ├── run_vo_eval.py     # Batch VO run + EuRoC GT evaluation (TUM, ATE, scale)
+│   └── run_vio_eval.py    # VO vs VIO (IMU) comparison on EuRoC → output/vio_results.md
 ├── vo-uav/                # FastAPI backend (VO + calibration)
 └── vo-frontend/           # Angular SPA
 ```
@@ -114,6 +115,23 @@ python scripts/make_video.py -i path/to/frames/ -o output.mp4
 EUROC_DATASETS_PATH=./Datasets python3 scripts/run_vo_eval.py \
   --video Datasets/vicon_room1/V1_01_easy.mp4 \
   --sequence V1_01_easy
+
+# VO without IMU vs VIO on EuRoC (ASL folders under Datasets/)
+pip install -r scripts/requirements-eval.txt
+python3 scripts/run_vio_eval.py
+
+```
+
+**VO / VIO toggle in the web UI.** Open the *EuRoC (VO / VIO)* tab, pick a sequence and the
+estimator. The backend reads frames and IMU from `Datasets/` (or `EUROC_DATASETS_PATH`), streams the
+trajectory over `ws://…/ws/euroc-run?sequence_id=…&mode=vo|vio` and reports metrics vs ground truth
+at the end (VO: Sim(3), scale from GT; VIO: SE(3) only). VIO is not available for webcam or .mp4
+input because they have no IMU. These are quick per-run metrics over all frames; the reported
+numbers come from `scripts/run_vio_eval.py`.
+
+```bash
+# Backend unit tests
+cd vo-uav && python3 -m pytest -q && cd ..
 
 # Frontend lint / tests
 cd vo-frontend && npm run lint && npm test
