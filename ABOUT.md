@@ -373,7 +373,7 @@ Each sequence includes timestamped images, IMU data, and ground-truth trajectory
    Docker mounts `./Datasets` at `/datasets` with `EUROC_DATASETS_PATH=/datasets`.
 
 4. **Validation reference**  
-   EuRoC ground-truth trajectories allow both **qualitative** comparison (loop shape, turns) and **quantitative** metrics (ATE after Sim(3) alignment). Example on `V1_01_easy`: global scale **s ≈ 0.063**, ATE RMSE **≈ 1.7 m**, **94.9%** of frames in `ok` tracking state.
+   EuRoC ground-truth trajectories allow both **qualitative** comparison (loop shape, turns) and **quantitative** metrics (ATE after Sim(3) alignment). Example on `V1_01_easy`: global scale **s ≈ 0.063**, ATE RMSE **≈ 1.7 m**, **94.9%** of frames in `ok` tracking state. (Measured before the pose-composition fix in `src/vo.py`; re-measured on the PNG frames: 1.69 m before vs 1.73 m after the fix. For VO vs VIO numbers see `output/VIO_REPORT.md`.)
 
 ### Citation
 
