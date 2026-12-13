@@ -1,0 +1,201 @@
+{
+  "date_utc": "2026-12-13 13:59 UTC",
+  "repo_commit": "043ae6d",
+  "vo_uav_commit": "f6e73b4",
+  "machine": "arm64 / Darwin 27.2.0 / Python 3.14.6",
+  "frontend_config": {
+    "max_corners": 400,
+    "quality_level": 0.01,
+    "min_distance": 15,
+    "block_size": 7,
+    "lk_win": 21,
+    "lk_levels": 4,
+    "fb_threshold_px": 2.0,
+    "ransac_px": 1.0,
+    "init_min_parallax_px": 25.0,
+    "init_min_inliers": 60,
+    "init_min_angle_deg": 1.0,
+    "pnp_min_inliers": 15,
+    "pnp_reproj_px": 2.0,
+    "kf_parallax_px": 20.0,
+    "kf_min_landmarks": 120,
+    "kf_max_frames": 15,
+    "tri_min_angle_deg": 1.0,
+    "tri_max_reproj_px": 2.0,
+    "max_lost": 3
+  },
+  "vio_config": {
+    "init_window": 16,
+    "init_stride": 5,
+    "init_min_acc_std": 0.25,
+    "update_stride": 3,
+    "clone_max_age_s": 1.0,
+    "reacq_min_motion_m": 0.15,
+    "reacq_max_time_s": 3.0,
+    "realign_enabled": true,
+    "realign_max_ratio": 1.5,
+    "realign_after_rejections": 5,
+    "eskf": {}
+  },
+  "sequences": [
+    "MH_04_difficult",
+    "MH_05_difficult",
+    "V1_03_difficult",
+    "V2_01_easy",
+    "V2_02_medium",
+    "V2_03_difficult"
+  ],
+  "max_frames": null,
+  "stats": {
+    "MH_04_difficult": {
+      "frames": 2033,
+      "stopped": false,
+      "vo_ok_frames": 1975,
+      "vo_sessions": 2,
+      "vo_ms_per_frame": 4.503741547906477,
+      "ekf_ms_per_frame": 1.3566944322757701,
+      "vio_initialized": true,
+      "vio_init_time_s": 6.750000128000001,
+      "vio_updates": 550,
+      "vio_rejected": 75,
+      "vio_session_switches": 1,
+      "vio_realignments": 1,
+      "vio_final_scale": 0.04540627866719825,
+      "vio_final_bg": [
+        -0.002289401770232975,
+        0.02129939150331824,
+        0.07622016362505865
+      ],
+      "vio_final_ba": [
+        -0.01661998455824995,
+        0.17131374847247394,
+        0.050439413873041995
+      ]
+    },
+    "MH_05_difficult": {
+      "frames": 2273,
+      "stopped": false,
+      "vo_ok_frames": 1927,
+      "vo_sessions": 3,
+      "vo_ms_per_frame": 4.194294547485339,
+      "ekf_ms_per_frame": 0.7809163153673871,
+      "vio_initialized": true,
+      "vio_init_time_s": 9.0,
+      "vio_updates": 607,
+      "vio_rejected": 1,
+      "vio_session_switches": 1,
+      "vio_realignments": 0,
+      "vio_final_scale": 0.03503146455727102,
+      "vio_final_bg": [
+        -0.0021083493327914036,
+        0.021040872251938965,
+        0.0773013021918856
+      ],
+      "vio_final_ba": [
+        -0.02901128687794875,
+        0.15807513729793507,
+        0.06121080388027141
+      ]
+    },
+    "V1_03_difficult": {
+      "frames": 2149,
+      "stopped": false,
+      "vo_ok_frames": 1297,
+      "vo_sessions": 43,
+      "vo_ms_per_frame": 4.6178201236122876,
+      "ekf_ms_per_frame": 0.6811026131765455,
+      "vio_initialized": true,
+      "vio_init_time_s": 29.249999872,
+      "vio_updates": 252,
+      "vio_rejected": 18,
+      "vio_session_switches": 35,
+      "vio_realignments": 0,
+      "vio_final_scale": 0.07102461692554296,
+      "vio_final_bg": [
+        -0.0021024882319365568,
+        0.02116781460183463,
+        0.07607483065618607
+      ],
+      "vio_final_ba": [
+        -0.0536536957849606,
+        0.1487435875049141,
+        0.04787021052551507
+      ]
+    },
+    "V2_01_easy": {
+      "frames": 2280,
+      "stopped": false,
+      "vo_ok_frames": 2163,
+      "vo_sessions": 2,
+      "vo_ms_per_frame": 4.213662542251608,
+      "ekf_ms_per_frame": 0.7913819798870878,
+      "vio_initialized": true,
+      "vio_init_time_s": 9.5,
+      "vio_updates": 684,
+      "vio_rejected": 4,
+      "vio_session_switches": 1,
+      "vio_realignments": 0,
+      "vio_final_scale": 0.5240044735943187,
+      "vio_final_bg": [
+        -0.0016585488268087089,
+        0.024516927448891054,
+        0.08077701886802324
+      ],
+      "vio_final_ba": [
+        0.000826936381460971,
+        0.1287834740787716,
+        0.08506737572355685
+      ]
+    },
+    "V2_02_medium": {
+      "frames": 2348,
+      "stopped": false,
+      "vo_ok_frames": 2134,
+      "vo_sessions": 11,
+      "vo_ms_per_frame": 4.794807643683158,
+      "ekf_ms_per_frame": 1.0337882566500178,
+      "vio_initialized": true,
+      "vio_init_time_s": 7.749999872,
+      "vio_updates": 650,
+      "vio_rejected": 16,
+      "vio_session_switches": 10,
+      "vio_realignments": 0,
+      "vio_final_scale": 0.6026384103177466,
+      "vio_final_bg": [
+        -0.0002840401598099977,
+        0.02439215109847034,
+        0.07819870180647137
+      ],
+      "vio_final_ba": [
+        -0.00028590717988018286,
+        0.12173914826772309,
+        0.034858823216995065
+      ]
+    },
+    "V2_03_difficult": {
+      "frames": 1922,
+      "stopped": false,
+      "vo_ok_frames": 1056,
+      "vo_sessions": 38,
+      "vo_ms_per_frame": 7.268619988490144,
+      "ekf_ms_per_frame": 0.8164129694998865,
+      "vio_initialized": true,
+      "vio_init_time_s": 10.0,
+      "vio_updates": 217,
+      "vio_rejected": 84,
+      "vio_session_switches": 36,
+      "vio_realignments": 1,
+      "vio_final_scale": 34.550002028822625,
+      "vio_final_bg": [
+        -0.003995437261192675,
+        0.02479752263373767,
+        0.0801551611375173
+      ],
+      "vio_final_ba": [
+        -0.04302642611627318,
+        0.11174844316810059,
+        0.08765365325750316
+      ]
+    }
+  }
+}

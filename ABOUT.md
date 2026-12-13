@@ -219,6 +219,13 @@ cd vo-uav && python -m pytest -q          # unit tests (IMU preintegration, load
 Expected dataset layout (as in the ETH archive): `Datasets/machine_hall/MH_01_easy/mav0/...`,
 `Datasets/vicon_room1/V1_01_easy/mav0/...` (only `cam0`, `imu0`, `state_groundtruth_estimate0` are needed).
 
+### Held-out evaluation
+
+The code was frozen (tag `vio-frozen-v1`) before six unseen sequences were downloaded (MH_04, MH_05,
+V1_03, V2_01, V2_02, V2_03) and evaluated once. VIO keeps metric scale within ±6 % on four of them
+(ATE 0.18–0.70 m) and fails on MH_04 (+81 % scale) and V2_03 (+226 %, worse than VO without scale),
+where VO loses tracking often — see `output/heldout/HELDOUT_REPORT.md`.
+
 ### Learned gyro correction (stage 2, experimental)
 
 `vo-uav/src/vio/gyro_nn.py` — a small causal 1-D CNN that corrects raw gyro readings, trained on
