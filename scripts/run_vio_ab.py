@@ -9,6 +9,7 @@ Example:
     python scripts/run_vio_ab.py --variant base:session_metric_init=False \
         --variant metric:session_metric_init=True --out output/dev/session_metric_init
 
+Keys prefixed with ``fe_`` go to FrontendConfig (e.g. ``fe_reloc_enabled=True``).
 The special key ``noise_seed`` adds Gaussian image noise (sigma = 1 grey level) with that
 seed, e.g. ``--variant n1:noise_seed=1 --variant n2:noise_seed=2``, to measure how sensitive the
 results are to a minimal perturbation of the same recording.
@@ -50,6 +51,7 @@ def run_one(job: tuple[str, str, dict, str]) -> dict:
     seq_name, variant, overrides, datasets = job
     overrides = dict(overrides)
     noise_seed = overrides.pop("noise_seed", None)
+    fe_overrides = {k[3:]: overrides.pop(k) for k in list(overrides) if k.startswith("fe_")}
     seq = load_sequence(seq_name, root=Path(datasets))
     if noise_seed is not None:
         # Gaussian noise of sigma = 1 grey level (below the sensor's own noise) with a fixed seed:
@@ -64,7 +66,7 @@ def run_one(job: tuple[str, str, dict, str]) -> dict:
 
         seq.load_image = noisy
     t0 = int(seq.cam_t_ns[0])
-    res = run_sequence(seq, fe_cfg=FrontendConfig(), vio_cfg=VioConfig(**overrides), log=lambda _m: None)
+    res = run_sequence(seq, fe_cfg=FrontendConfig(**fe_overrides), vio_cfg=VioConfig(**overrides), log=lambda _m: None)
     row = {"sequence": seq_name, "variant": variant,
            **{k: v for k, v in res.stats.items() if not isinstance(v, list)}}
     t, p, R = res.vio.arrays()

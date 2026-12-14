@@ -1,0 +1,20 @@
+V1_01_easy       reloc=False sessions=  4 relocs=  0 ok=2755 frames in sessions>=15: 2735  longest session frames=907  frame-weighted per-session Sim3 RMSE=0.175 m
+V1_01_easy       reloc=True  sessions=  4 relocs=  0 ok=2755 frames in sessions>=15: 2735  longest session frames=907  frame-weighted per-session Sim3 RMSE=0.175 m
+V1_02_medium     reloc=False sessions= 12 relocs=  0 ok=1546 frames in sessions>=15: 1519  longest session frames=347  frame-weighted per-session Sim3 RMSE=0.164 m
+V1_02_medium     reloc=True  sessions= 15 relocs=  2 ok=1536 frames in sessions>=15: 1492  longest session frames=347  frame-weighted per-session Sim3 RMSE=0.203 m
+    s2: frames=277 relocs=1 Sim3 RMSE=0.228 m over extent 5.0 m
+    s5: frames=224 relocs=1 Sim3 RMSE=0.374 m over extent 3.6 m
+V1_03_difficult  reloc=False sessions= 43 relocs=  0 ok=1297 frames in sessions>=15: 1171  longest session frames=143  frame-weighted per-session Sim3 RMSE=0.084 m
+V1_03_difficult  reloc=True  sessions= 44 relocs=  9 ok=1408 frames in sessions>=15: 1271  longest session frames=143  frame-weighted per-session Sim3 RMSE=0.099 m
+    s11: frames=137 relocs=4 Sim3 RMSE=0.176 m over extent 1.9 m
+    s16: frames=58 relocs=2 Sim3 RMSE=0.037 m over extent 1.1 m
+    s28: frames=41 relocs=1 Sim3 RMSE=0.015 m over extent 0.5 m
+    s41: frames=104 relocs=2 Sim3 RMSE=0.038 m over extent 0.7 m
+V2_02_medium     reloc=False sessions= 11 relocs=  0 ok=2134 frames in sessions>=15: 2106  longest session frames=738  frame-weighted per-session Sim3 RMSE=0.089 m
+V2_02_medium     reloc=True  sessions=  9 relocs=  1 ok=2157 frames in sessions>=15: 2143  longest session frames=1032  frame-weighted per-session Sim3 RMSE=0.150 m
+    s7: frames=1032 relocs=1 Sim3 RMSE=0.232 m over extent 5.9 m
+V2_03_difficult  reloc=False sessions= 38 relocs=  0 ok=1056 frames in sessions>=15: 955  longest session frames=166  frame-weighted per-session Sim3 RMSE=0.138 m
+V2_03_difficult  reloc=True  sessions= 39 relocs=  3 ok=1086 frames in sessions>=15: 984  longest session frames=166  frame-weighted per-session Sim3 RMSE=0.139 m
+    s3: frames=42 relocs=1 Sim3 RMSE=0.031 m over extent 0.5 m
+    s29: frames=59 relocs=1 Sim3 RMSE=0.091 m over extent 1.7 m
+    s33: frames=67 relocs=1 Sim3 RMSE=0.027 m over extent 2.2 m
