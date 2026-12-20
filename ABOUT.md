@@ -226,6 +226,32 @@ V1_03, V2_01, V2_02, V2_03) and evaluated once. VIO keeps metric scale within ±
 (ATE 0.18–0.70 m) and fails on MH_04 (+81 % scale) and V2_03 (+226 %, worse than VO without scale),
 where VO loses tracking often — see `output/heldout/HELDOUT_REPORT.md`.
 
+**Caveat found later (seed spread).** A single run is one draw from a wide distribution. With
+Gaussian image noise of σ = 1 grey level (below the sensor's own noise) and 8 seeds, the unchanged
+system gives, e.g., V2_01 ATE 0.23–0.90 m (median 0.78 m, vs 0.18 m unperturbed) and V2_03
+1.5–785 m; scale diverges (> 50 %) in 7/8 runs on V1_02 and V2_03 — `output/dev/seed_spread.md`.
+The held-out numbers above should be read with this in mind.
+
+### Robust scale of new VO sessions (item 2, dev, negative results)
+
+Diagnosis (`output/dev/reacq_aligned/README.md`): a run of short VO sessions leaves the filter
+dead-reckoning on the IMU; its velocity drifts, the rule that gives a new session its scale
+(IMU-predicted motion / VO motion) turns that into a scale error, and later VO updates confirm it.
+Four fixes were implemented, each behind a flag that is **off by default** (behaviour identical to
+`vio-frozen-v1`), and compared on paired runs over noise seeds (`scripts/run_vio_ab.py`,
+`scripts/summarize_ab.py`):
+
+| Attempt | Flag | Result |
+|---|---|---|
+| Metric start of a new session from the IMU | `VioConfig.session_metric_init` | worse on V1_01/V2_03; scale after the 4–15 cm baseline 25–70 % off |
+| Gyro-aided KLT tracking | `VioConfig.gyro_aided_tracking` | divergences 26 → 15 of 88, ATE not significant (p = 0.11) |
+| Joint velocity/scale fit on the first 1–3 s of a session | `VioConfig.reacq_mode="aligned"` | worse (p = 0.017); even with ideal gravity 25–85 % off |
+| Relocalisation into the lost session's map (ORB + PnP) | `FrontendConfig.reloc_enabled` | correct but rare; no effect (p = 0.57–0.83) |
+
+Conclusion: on the hard EuRoC sequences the scale instability is a property of loosely coupled
+VIO on top of a monocular frontend that restarts often; a tightly coupled filter (e.g. MSCKF) is
+the natural next step. Development used all 11 EuRoC sequences, so they all count as seen now.
+
 ### Learned gyro correction (stage 2, experimental)
 
 `vo-uav/src/vio/gyro_nn.py` — a small causal 1-D CNN that corrects raw gyro readings, trained on
