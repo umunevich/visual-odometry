@@ -1,0 +1,7 @@
+room1 offset -20 ms: pairs=1486 median rot residual 0.312 deg (median frame rotation 3.34 deg)
+room1 offset -10 ms: pairs=1486 median rot residual 0.196 deg (median frame rotation 3.34 deg)
+room1 offset  -5 ms: pairs=1486 median rot residual 0.142 deg (median frame rotation 3.34 deg)
+room1 offset  +0 ms: pairs=1486 median rot residual 0.114 deg (median frame rotation 3.34 deg)
+room1 offset  +5 ms: pairs=1486 median rot residual 0.141 deg (median frame rotation 3.34 deg)
+room1 offset +10 ms: pairs=1486 median rot residual 0.195 deg (median frame rotation 3.34 deg)
+room1 offset +20 ms: pairs=1486 median rot residual 0.313 deg (median frame rotation 3.34 deg)
