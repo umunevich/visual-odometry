@@ -86,7 +86,10 @@ def subset(traj: PoseTrajectory3D, keep_ts: np.ndarray) -> PoseTrajectory3D:
 
 
 def evaluate(ref: PoseTrajectory3D, est: PoseTrajectory3D, *, sim3: bool, rpe: bool = True) -> dict:
-    ref_s, est_s = sync.associate_trajectories(ref, est, max_diff=0.003)
+    # 3 ms for EuRoC (GT at 200 Hz); 0.6 x the GT period for slower ground truth such as the
+    # 120 Hz motion capture of TUM-VI (otherwise most frames find no GT sample within 3 ms).
+    max_diff = max(0.003, 0.6 * float(np.median(np.diff(ref.timestamps))))
+    ref_s, est_s = sync.associate_trajectories(ref, est, max_diff=max_diff)
     # Optimal Sim(3) scale (for the scale-error column), computed on a copy.
     probe = copy.deepcopy(est_s)
     _, _, s_opt = probe.align(ref_s, correct_scale=True)
