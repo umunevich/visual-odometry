@@ -252,6 +252,18 @@ Conclusion: on the hard EuRoC sequences the scale instability is a property of l
 VIO on top of a monocular frontend that restarts often; a tightly coupled filter (e.g. MSCKF) is
 the natural next step. Development used all 11 EuRoC sequences, so they all count as seen now.
 
+### Held-out evaluation on TUM-VI (room2–room6, negative result)
+
+`load_sequence` also reads TUM-VI's EuRoC-style export (equidistant fisheye, 120 Hz motion capture);
+`room1` was used only to adapt the loader and the evaluation. The code was frozen (tag
+`vio-frozen-v2`) and `scripts/run_tumvi_eval.py` ran room2–room6 once, unperturbed and with 8
+image-noise seeds. **VIO diverges in scale (> 50 %) in all 45 runs** (unperturbed ATE 0.95–6.02 m,
+scale +67…+2056 %) and is worse than VO with oracle scale in 39/40 seeded runs. The camera–IMU
+calibration and timing were checked independently of GT (gyro vs VO rotation: 0.11° residual,
+best offset 0 ms). Likely cause: fast handheld motion (~67°/s vs ~29°/s on EuRoC V1_01), VO has a
+pose in only 28–72 % of frames, and the filter's scale is re-acquired from IMU dead reckoning —
+see `output/tumvi/TUMVI_REPORT.md`.
+
 ### Learned gyro correction (stage 2, experimental)
 
 `vo-uav/src/vio/gyro_nn.py` — a small causal 1-D CNN that corrects raw gyro readings, trained on

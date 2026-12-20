@@ -1,0 +1,7 @@
+V1_01_easy offset -20 ms: pairs=837 median rot residual 0.258 deg (median frame rotation 1.43 deg)
+V1_01_easy offset -10 ms: pairs=837 median rot residual 0.244 deg (median frame rotation 1.43 deg)
+V1_01_easy offset  -5 ms: pairs=837 median rot residual 0.239 deg (median frame rotation 1.43 deg)
+V1_01_easy offset  +0 ms: pairs=837 median rot residual 0.235 deg (median frame rotation 1.43 deg)
+V1_01_easy offset  +5 ms: pairs=837 median rot residual 0.239 deg (median frame rotation 1.43 deg)
+V1_01_easy offset +10 ms: pairs=837 median rot residual 0.243 deg (median frame rotation 1.43 deg)
+V1_01_easy offset +20 ms: pairs=837 median rot residual 0.255 deg (median frame rotation 1.43 deg)
